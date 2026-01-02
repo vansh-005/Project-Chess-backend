@@ -1,0 +1,15 @@
+# Java
+target/
+*.log
+
+# Docker
+.env
+docker/pgdata
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

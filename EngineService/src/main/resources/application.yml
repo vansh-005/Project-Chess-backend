@@ -1,0 +1,23 @@
+#spring.application.name=EngineService
+
+spring:
+  application:
+    name: EngineService
+
+server:
+  port: 8083
+
+engine:
+  pool:
+    size: 4
+  binary:
+    path: ${ENGINE_BINARY_PATH:/opt/stockfish/stockfish-bin}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always

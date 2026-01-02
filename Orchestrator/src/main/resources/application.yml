@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: Orchestrator
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          min-active: 2
+          max-idle: 8
+      database: 0
+
+  rabbitmq:
+    username: guest
+    password: guest
+    host: ${RABBITMQ_HOST}
+    port: 5672
+    virtual-host: /
+
+server:
+  port: 8082
+
+lichess:
+  base-url: ${LICHESS_BASE_URL:https://lichess.org/api}
+  players-url: ${LICHESS_PLAYERS_URL:https://lichess.org/broadcast}
+  polling:
+    poll-size: 8
+    queue-capacity: 4
+  streaming:
+    pool-size: 4
+    queue-capacity: 1
+
+CDS:
+  base-url: ${CDS_BASE_URL}
+
+engine-service:
+  max-available-workers: 4
+  base-url: ${ENGINE_SERVICE_BASE_URL}
+
+broadcast:
+  polling:
+    delay: 60000
+
+classification:
+  openings:
+    path: openings.json
+
+rabbitmq:
+  notification:
+    exchange: notification.events
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,threaddump,heapdump,loggers
+  endpoint:
+    health:
+      show-details: always
