@@ -13,7 +13,8 @@ import java.util.List;
 
 @Entity
 @Table(name = "Round", indexes = {
-        @Index(name = "idx_round_state_startsat", columnList = "state, startsAt")
+        @Index(name = "idx_round_state_startsat", columnList = "state, startsAt"),
+        @Index(name = "idx_round_lichessid", columnList = "lichessId")
 })
 @Setter
 @Getter

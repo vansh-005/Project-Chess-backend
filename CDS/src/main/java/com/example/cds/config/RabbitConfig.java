@@ -1,4 +1,4 @@
-package com.example.cds.messages;
+package com.example.cds.config;
 
 import org.springframework.amqp.core.TopicExchange;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;

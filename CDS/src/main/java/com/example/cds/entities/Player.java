@@ -1,14 +1,17 @@
 package com.example.cds.entities;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @NoArgsConstructor
-
+@Getter
+@Setter
 public class Player {
 
     @Id
@@ -19,9 +22,10 @@ public class Player {
     private String firstName;
     private String lastName;
 
+    @Column(unique = true)
     private String lichessPlayerName;
 
-    @Column(nullable = true)
+    @Column(nullable = true, unique = true)
     private String fideId;
 
     @Column(nullable = true)

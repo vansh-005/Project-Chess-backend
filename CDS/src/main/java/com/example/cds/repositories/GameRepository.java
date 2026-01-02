@@ -9,4 +9,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface GameRepository extends JpaRepository<Game, Long> {
 
     public Page<Game> findByRoundId(Long roundId, Pageable pageable);
+    boolean existsByRoundAndLichessGameUrl(Round round, String lichessGameUrl);
 }

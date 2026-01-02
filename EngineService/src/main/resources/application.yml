@@ -12,7 +12,7 @@ engine:
     size: 4
   binary:
     path: ${ENGINE_BINARY_PATH:/opt/stockfish/stockfish-bin}
-
+#    path: "C:\\stockfish\\stockfish-windows-x86-64-avx2.exe"
 management:
   endpoints:
     web:

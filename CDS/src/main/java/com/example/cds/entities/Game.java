@@ -36,6 +36,9 @@ public class Game {
     private Integer whiteRating;
     private Integer blackRating;
 
+    private String blackPlayerName;
+    private String whitePlayerName;
+
     private String whiteTitle;
     private String blackTitle;
 

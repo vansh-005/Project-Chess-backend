@@ -52,6 +52,8 @@ classification:
 rabbitmq:
   notification:
     exchange: notification.events
+  core:
+    exchange: core.events
 
 management:
   endpoints:

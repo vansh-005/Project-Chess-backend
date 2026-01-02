@@ -5,10 +5,15 @@ import com.example.orchestrator.DTO.ActiveBroadcast;
 import com.example.orchestrator.DTO.BroadcastResponse;
 import com.example.orchestrator.DTO.RoundAndTourMetadata;
 import com.example.orchestrator.events.OngoingRoundsSnapshotEvent;
+import com.example.orchestrator.events.RoundStartEvent;
+import com.example.orchestrator.messages.EventEnvelope;
+import com.example.orchestrator.messages.RabbitRoundDomainPublisher;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -20,6 +25,7 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,6 +40,7 @@ public class BroadcastActivityDetector {
     private final RestTemplate lichessRestTemplate;
     private final RoundLifecycleRegistry roundLifecycleRegistry;
     private final InProcessRoundEventPublisher inProcessRoundEventPublisher;
+    public final RabbitRoundDomainPublisher rabbitRoundDomainPublisher;
 
     @Value("${lichess.base-url}")
     private String lichessBaseUrl;
@@ -81,10 +88,14 @@ public class BroadcastActivityDetector {
 
                     // TODO: emit RoundStartEvent for CDS
 
-                    // Do null check here
-                    RoundAndTourMetadata currentRound = new RoundAndTourMetadata(broadcast.getRound().getId(),broadcast.getTour().getId(),broadcast.getTour().getName());
+                    if(firstTime) {
+                        RoundStartEvent event = new RoundStartEvent(broadcast.getRound().getId(), Instant.now());
+                        rabbitRoundDomainPublisher.publishRoundStarted(event);
+                    }
+                    RoundAndTourMetadata currentRound = new RoundAndTourMetadata(broadcast.getRound().getId(), broadcast.getTour().getId(), broadcast.getTour().getName());
                     ongoingRounds.add(currentRound);
                 }
+
                 // Handoff to scheduler
                 OngoingRoundsSnapshotEvent ongoingRoundsSnapshotEvent = new OngoingRoundsSnapshotEvent(ongoingRounds);
                 inProcessRoundEventPublisher.publishRoundStarted(ongoingRoundsSnapshotEvent);
@@ -96,7 +107,6 @@ public class BroadcastActivityDetector {
             System.out.println("Polling failed " + e);
         }
     }
-
 }
 
 
