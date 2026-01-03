@@ -49,7 +49,7 @@ rabbitmq:
   notification:
     exchange: notification.events
   core:
-    exchange: core.events
+    exchange: notification.events
 
 lichess:
   base-url: https://lichess.org/api

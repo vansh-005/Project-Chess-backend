@@ -80,22 +80,19 @@ public class UserService {
 
         try {
             String payload = objectMapper.writeValueAsString(event);
-            outboxEventRepository.save(
-                    new OutboxEvent(
-                            UUID.randomUUID().toString() + "-user-created-event",
-                            "USER_CREATED",
-                            "CDS",
-                            1,
-                            Instant.now(),
-                            payload,
-                            true
-                    )
-            );
+            OutboxEvent outboxEvent = new OutboxEvent();
+            outboxEvent.setId(UUID.randomUUID().toString() + "-user-created-event");
+            outboxEvent.setPayload(payload);
+            outboxEvent.setEventType("USER_CREATED");
+            outboxEvent.setSource("CDS");
+            outboxEvent.setVersion(1);
+            outboxEvent.setPending(true);
+            outboxEventRepository.save(outboxEvent);
         }catch (Exception e){
             log.warn("Cant convert payload to string: " ,e );
         }
 
-
+        log.info("New user created event: {}", event);
         return new UserResponse(
                 user.getUsername(),
                 user.getFirstName(),
@@ -179,17 +176,15 @@ public class UserService {
 
         try {
             String payload = objectMapper.writeValueAsString(event);
-            outboxEventRepository.save(
-                    new OutboxEvent(
-                            UUID.randomUUID().toString() + "-update-notif-pref",
-                            "NOTIFICATION_PREFERENCE_UPDATED",
-                            "CDS",
-                            1,
-                            Instant.now(),
-                            payload,
-                            true
-                    )
-            );
+            OutboxEvent outboxEvent = new OutboxEvent();
+            outboxEvent.setId(UUID.randomUUID().toString() + "-update-notif-pref");
+            outboxEvent.setPayload(payload);
+            outboxEvent.setEventType("NOTIFICATION_PREFERENCE_UPDATED");
+            outboxEvent.setSource("CDS");
+            outboxEvent.setVersion(1);
+            outboxEvent.setPending(true);
+
+            outboxEventRepository.save(outboxEvent);
         }
         catch (Exception e){
             log.warn("Cant convert payload to string: " ,e );

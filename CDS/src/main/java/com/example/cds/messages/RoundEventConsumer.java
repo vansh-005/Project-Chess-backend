@@ -21,11 +21,18 @@ public class RoundEventConsumer {
     @RabbitListener(queues = "cds.round.events")
     public void onRoundEvent(EventEnvelope eventEnvelope) {
         if(!"ROUND_STARTED_EVENT".equals(eventEnvelope.eventType())){
+            log.info("Event mismatch!");
             return;
         }
+        log.info("Received RoundStartedEvent");
 
-        RoundStartedEvent event = objectMapper.convertValue(eventEnvelope.payload(), RoundStartedEvent.class);
+        try {
+            RoundStartedEvent event = objectMapper.readValue(eventEnvelope.payload(), RoundStartedEvent.class);
+            roundService.handleRoundStarted(eventEnvelope.eventId(), event);
+        }
+        catch (Exception e) {
+            log.error("Cannot deserialize RoundStartedEvent", e);
+        }
 
-        roundService.handleRoundStarted(eventEnvelope.eventId(), event);
     }
 }

@@ -26,8 +26,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ThreadPoolExecutor;
 
 @Slf4j
 @Component
@@ -46,9 +44,10 @@ public class RoundEnrichmentWorker {
     private String baseUrl;
 
     @Scheduled(fixedDelay = 5000)
-    private void pollForRoundEnrichment() {
+    @Transactional
+    public void pollForRoundEnrichment() {
         List<RoundEnrichmentJob> jobs = jobRepository
-                .findNextJobs(Status.PENDING, PageRequest.of(0, batchSize));
+                .findNextJobs(Status.PENDING.name(), PageRequest.of(0, batchSize));
         for(RoundEnrichmentJob job : jobs) {
             roundStartExecutor.submit(() -> processRoundStart(job));
         }

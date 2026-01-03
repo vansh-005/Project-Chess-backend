@@ -53,7 +53,7 @@ rabbitmq:
   notification:
     exchange: notification.events
   core:
-    exchange: core.events
+    exchange: notification.events
 
 management:
   endpoints:

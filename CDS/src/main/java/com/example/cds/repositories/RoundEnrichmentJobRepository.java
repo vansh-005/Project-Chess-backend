@@ -14,13 +14,19 @@ import java.util.List;
 public interface RoundEnrichmentJobRepository extends JpaRepository<RoundEnrichmentJob, Long> {
 
 
-    @Modifying
     @Transactional
-    @Query("""
-    
-""")
+    @Query(
+            value = """
+            SELECT *
+            FROM round_enrichment_job
+            WHERE status = :status
+            ORDER BY created_at
+            FOR UPDATE SKIP LOCKED
+            """,
+            nativeQuery = true
+    )
     List<RoundEnrichmentJob> findNextJobs(
-            @Param("status") Status status,
+            @Param("status") String status,
             Pageable pageable
     );
 }

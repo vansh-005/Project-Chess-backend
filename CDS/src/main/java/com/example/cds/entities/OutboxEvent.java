@@ -1,9 +1,6 @@
 package com.example.cds.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -26,9 +23,25 @@ public class OutboxEvent {
 
     private int version;
 
-    private Instant occuredAt;
+    private Instant occuredAt = Instant.now();
 
+    @Column(name = "payload", columnDefinition = "TEXT", nullable = false)
     private String payload;
 
     private boolean pending;
+
+
+
+    // For game move event:
+
+    private String status = "PENDING";
+    private Integer attempts = 0;
+
+    @Column(name = "created_at", nullable = false)
+    private Instant createdAt = Instant.now();
+
+    @Column(name = "available_at")
+    private Instant availableAt = Instant.now();
+
 }
+

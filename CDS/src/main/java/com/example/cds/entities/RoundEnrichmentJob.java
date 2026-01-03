@@ -21,6 +21,7 @@ public class RoundEnrichmentJob {
     @Column(unique = true, nullable = false)
     private String roundId;
 
+    @Enumerated(EnumType.STRING)
     private Status status;
 
     private int attempts;

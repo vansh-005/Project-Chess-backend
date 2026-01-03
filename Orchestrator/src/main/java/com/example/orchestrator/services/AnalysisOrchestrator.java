@@ -260,7 +260,7 @@
                             playedSan,
                             curr.getFen(),
                             classification,
-                            curr.getTopLines(),   // include for debugging / richer consumers
+//                            curr.getTopLines(),   // include for debugging / richer consumers
                             evalCp,
                             evalMate,
                             depth,

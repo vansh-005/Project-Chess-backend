@@ -90,7 +90,10 @@ public class NotificationEventRouter {
                 }
             }
             default -> {
-                log.error("Unsupported event type {}", envelope.eventType());
+                log.debug("Ignoring unsupported event type {}", envelope.eventType());
+                // TODO: restrict queue binding to notification.* routing keys
+
+//                log.error("Unsupported event type {}", envelope.eventType());
                 return;
             }
         }

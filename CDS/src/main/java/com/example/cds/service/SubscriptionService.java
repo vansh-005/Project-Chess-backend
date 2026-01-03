@@ -54,17 +54,14 @@ public class SubscriptionService {
         );
         try{
                 String payload = objectMapper.writeValueAsString(event);
-                outboxEventRepository.save(
-                        new OutboxEvent(
-                                UUID.randomUUID().toString() + "-created-sub",
-                                "SUBSCRIPTION_CHANGED",
-                                "CDS",
-                                1,
-                                Instant.now(),
-                                payload,
-                                true
-                        )
-                );
+            OutboxEvent outboxEvent = new OutboxEvent();
+            outboxEvent.setId(UUID.randomUUID().toString() + "-created-sub");
+            outboxEvent.setPayload(payload);
+            outboxEvent.setEventType("SUBSCRIPTION_CHANGED");
+            outboxEvent.setSource("CDS");
+            outboxEvent.setVersion(1);
+            outboxEvent.setPending(true);
+            outboxEventRepository.save(outboxEvent);
                 sub = subscriptionRepository.save(sub);
 
         }catch (Exception e){
@@ -100,17 +97,15 @@ public class SubscriptionService {
         );
         try{
             String payload = objectMapper.writeValueAsString(event);
-            outboxEventRepository.save(
-                    new OutboxEvent(
-                            UUID.randomUUID().toString() + "-created-sub",
-                            "SUBSCRIPTION_CHANGED",
-                            "CDS",
-                            1,
-                            Instant.now(),
-                            payload,
-                            true
-                    )
-            );
+            OutboxEvent outboxEvent = new OutboxEvent();
+            outboxEvent.setId(UUID.randomUUID().toString() + "-delete-sub");
+            outboxEvent.setPayload(payload);
+            outboxEvent.setEventType("SUBSCRIPTION_CHANGED");
+            outboxEvent.setSource("CDS");
+            outboxEvent.setVersion(1);
+            outboxEvent.setPending(true);
+            outboxEventRepository.save(outboxEvent);
+
             subscriptionRepository.delete(sub);
         }catch (Exception e){
             log.error("Error creating subscription ", e);

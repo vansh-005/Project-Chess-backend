@@ -10,7 +10,7 @@ import java.util.concurrent.Executor;
 public class ExecutorConfig {
 
     @Bean(name = "roundStartExecutor")
-    public Executor roundStartExecutor() {
+    public ThreadPoolTaskExecutor  roundStartExecutor() {
         ThreadPoolTaskExecutor exec = new ThreadPoolTaskExecutor();
         exec.setCorePoolSize(4);
         exec.setMaxPoolSize(8);

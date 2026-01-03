@@ -48,7 +48,9 @@ services:
   # ---------------- CORE SERVICES ----------------
 
   cds:
-    image: cds-service
+    build:
+      context: ./CDS
+    image: cds-service:latest
     container_name: cds
     depends_on:
       postgres:
@@ -63,7 +65,9 @@ services:
       - "8080:8080"
 
   engine-service:
-    image: engine-service
+    build:
+      context: ./EngineService
+    image: engine-service:latest
     container_name: engine-service
 #    deploy:
 #      resources:
@@ -87,6 +91,9 @@ services:
 
   orchestrator:
     image: orchestrator-service
+    build:
+      context: ./Orchestrator
+
     container_name: orchestrator
     depends_on:
       redis:
@@ -106,6 +113,8 @@ services:
       - "8082:8082"
 
   notification-service:
+    build:
+      context: ./Notification Service
     image: notification-service
     container_name: notification-service
     depends_on:

@@ -18,7 +18,7 @@ public class GameMoveAnalyzedEvent {
     private String san;               // e.g. e4 or Nf3
     private String fenAfter;
     private Classification classification;
-    private List<EngineLine> topLines; // optional
+//    private List<EngineLine> topLines; // optional
     private Double evalCp;
     private Integer evalMate;
     private Integer depth;
