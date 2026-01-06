@@ -37,11 +37,6 @@ management:
     health:
       show-details: always
 
-
-#  jackson:
-#    serialization:
-#      write-dates-as-timestamps: false
-
 server:
   port: 8080
 
@@ -53,3 +48,10 @@ rabbitmq:
 
 lichess:
   base-url: https://lichess.org/api
+
+jwt:
+  secret: ZmFrZV9sb25nX2VuZ2hfc2VjcmV0X2tleV9hdF9sZWFzdF8zMl9ieXRlcw==
+
+internal:
+  token: project-chess
+

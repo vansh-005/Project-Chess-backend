@@ -1,5 +1,6 @@
 package com.example.cds.entities;
 
+import com.example.cds.enums.Role;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -31,6 +32,10 @@ public class User {
 
     private String password;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
+
     @OneToOne(
             mappedBy = "user",
             cascade = CascadeType.ALL,
@@ -48,6 +53,7 @@ public class User {
     protected void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
+        this.role = Role.ROLE_USER;
     }
     @PreUpdate
     protected void onUpdate() {

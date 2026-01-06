@@ -66,6 +66,8 @@ public class EventPublisher {
                 return  "subscription.changed";
             }
         }
+        // TODO: Fix this outbox taking GAME_MOVE_PERSISTED also althogh not a bit concern we can just ignore it
+        // just make sure events are not lost
         log.error("Invalid event type: {}", eventType);
         return "";
     }

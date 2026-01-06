@@ -16,12 +16,6 @@ public class UserController {
     private final UserService userService;
 
     // Working
-    @PostMapping
-    public UserResponse create(@RequestBody CreateUserRequest req) {
-        return userService.createUser(req);
-    }
-
-    // Working
     @GetMapping("/{userId}")
     public UserResponse get(@PathVariable Long userId) {
         return userService.getUserResponse(userId);

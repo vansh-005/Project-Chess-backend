@@ -18,6 +18,7 @@ import java.time.Instant;
 import java.util.*;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 
@@ -30,12 +31,13 @@ public class UserService {
     private final UserRepository userRepository;
     private final OutboxEventRepository outboxEventRepository;
     private final ObjectMapper objectMapper;
+    private final PasswordEncoder passwordEncoder;
 
     public UserResponse createUser(CreateUserRequest userRequest) {
 
         User user = new User();
         user.setUsername(userRequest.username());
-        user.setPassword(userRequest.password()); // hash later
+        user.setPassword(passwordEncoder.encode(userRequest.password()));
         user.setFirstName(userRequest.firstName());
         user.setLastName(userRequest.lastName());
         user.setEmail(userRequest.email());

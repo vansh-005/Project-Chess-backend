@@ -137,6 +137,7 @@ public class RoundEnrichmentWorker {
     }
 
     private Player createPlayer(GameDto.PlayerDto dto, String fideId) {
+        // TODO: fix this part players are not being saved in repo
         Player p = new Player();
 
         p.setFirstName(dto.getName());
