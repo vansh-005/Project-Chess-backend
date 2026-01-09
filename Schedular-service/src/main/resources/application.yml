@@ -11,3 +11,6 @@ lichess:
 
 cds:
   base-url: ${CDS_BASE_URL}
+
+internal:
+  token: project-chess

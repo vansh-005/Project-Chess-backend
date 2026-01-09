@@ -42,7 +42,7 @@ public class AuthController {
         String access = jwtUtil.generateAccessToken(req.username(), role);
         String refresh = refreshService.create(req.username());
 
-        return new TokenResponse(access, refresh);
+        return new TokenResponse(access, req.username());
     }
 
     @PostMapping("/register")

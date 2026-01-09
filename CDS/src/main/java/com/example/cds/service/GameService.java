@@ -45,7 +45,6 @@ public class GameService {
         );
     }
 
-//    @Transactional
     public void handleGameMoveAnalyzed(String envelopeEventId, GameMoveAnalyzedEvent event){
         try {
             processedEventsRepository.save(new ProcessedEvents(envelopeEventId));
@@ -55,22 +54,7 @@ public class GameService {
             return;
         }
 
-        // optionally also short-circuit if move already present
-//        Long gameIdLong;
-//        try {
-//            gameIdLong = Long.valueOf(event.getGameId()); // adjust if your gameId is not numeric
-//        } catch (Exception ex) {
-//            // if gameId is not numeric you should map accordingly (maybe use UUID string)
-//            gameIdLong = null;
-//        }
-//
-//        // If you have numeric game ids and you want idempotent insert check:
-//        if (gameIdLong != null) {
-//            if (moveRepository.existsByGameIdAndMoveNumber(gameIdLong, event.getMoveNumber())) {
-//                log.info("Move already exists for game={} move={}", event.getGameId(), event.getMoveNumber());
-//                return;
-//            }
-//        }
+
         // 2) insert move
             Move move = new Move();
             move.setGameId(event.getGameId());

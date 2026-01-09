@@ -1,4 +1,3 @@
-version: "3.9" # who's version?
 
 services:
 
@@ -78,6 +77,8 @@ services:
       - "8083:8083"
 
   scheduler-service:
+    build:
+      context: ./Schedular-service
     image: scheduler-service
     container_name: scheduler-service
     depends_on:
@@ -85,7 +86,6 @@ services:
         condition: service_healthy
     environment:
       CDS_BASE_URL: http://cds:8080
-#      LICHESS_TOKEN: ${LICHESS_TOKEN}
     ports:
       - "8081:8081"
 

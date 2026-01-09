@@ -24,6 +24,5 @@ WHERE e.id IN :ids
 """)
     void markAsCompleted(@Param("ids") List<String> ids);
     List<OutboxEvent> findByStatusAndAvailableAtBefore(String status, Instant before, Pageable p);
-//    Optional<OutboxEvent> findByEventId(String eventId);
-//
+    List<OutboxEvent> findByStatus(String status, Pageable p);
 }

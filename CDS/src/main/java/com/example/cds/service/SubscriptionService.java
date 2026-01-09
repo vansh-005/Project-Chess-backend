@@ -34,9 +34,9 @@ public class SubscriptionService {
     private final ObjectMapper objectMapper;
     private final OutboxEventRepository outboxEventRepository;
 
-    public SubscriptionResponse createSubscription(Long userId, CreateSubscriptionReq req) {
+    public SubscriptionResponse createSubscription(String username, CreateSubscriptionReq req) {
 
-        User user = userRepository.findById(userId)
+        User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         Subscription sub = new Subscription();
@@ -53,7 +53,7 @@ public class SubscriptionService {
                 Instant.now()
         );
         try{
-                String payload = objectMapper.writeValueAsString(event);
+            String payload = objectMapper.writeValueAsString(event);
             OutboxEvent outboxEvent = new OutboxEvent();
             outboxEvent.setId(UUID.randomUUID().toString() + "-created-sub");
             outboxEvent.setPayload(payload);
@@ -62,29 +62,29 @@ public class SubscriptionService {
             outboxEvent.setVersion(1);
             outboxEvent.setPending(true);
             outboxEventRepository.save(outboxEvent);
-                sub = subscriptionRepository.save(sub);
-
+            sub = subscriptionRepository.save(sub);
         }catch (Exception e){
             log.error("Error creating subscription ", e);
         }
-
         return toResponse(sub);
     }
 
-    public Page<SubscriptionResponse> getUserSubscriptions(Long userId, Pageable pageable) {
+    public Page<SubscriptionResponse> getUserSubscriptions(String username, Pageable pageable) {
+        User user = userRepository.findByUsername(username).orElseThrow(() ->new RuntimeException("User not found"));
+        Long userId = user.getId();
         return subscriptionRepository
                 .findAllByUserId(userId, pageable)
                 .map(this::toResponse);
     }
 
-    public void deleteSubscription(Long userId, Long subscriptionId) {
+    public void deleteSubscription(String username, Long subscriptionId) {
 
 
         Subscription sub = subscriptionRepository.findById(subscriptionId)
                 .orElseThrow(() -> new RuntimeException("Subscription not found"));
 
         User user = sub.getUser();
-        if (!user.getId().equals(userId)) {
+        if (!user.getUsername().equals(username)) {
             throw new RuntimeException("Forbidden");
         }
         SubscriptionChangedEvent event = new SubscriptionChangedEvent(

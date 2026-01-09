@@ -1,5 +1,7 @@
 package com.example.cds.entities;
 
+import com.example.cds.enums.State;
+import com.example.cds.enums.Status;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -34,7 +36,8 @@ public class OutboxEvent {
 
     // For game move event:
 
-    private String status = "PENDING";
+
+    private String status ;
     private Integer attempts = 0;
 
     @Column(name = "created_at", nullable = false)
@@ -43,5 +46,9 @@ public class OutboxEvent {
     @Column(name = "available_at")
     private Instant availableAt = Instant.now();
 
+//    @PrePersist
+//    protected void onCreate() {
+//        pending = true;
+//    }
 }
 

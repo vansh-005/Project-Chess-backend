@@ -31,9 +31,11 @@ public class EventPublisher {
 
         for (OutboxEvent event : events) {
             try{
+                String routingKey = getRoutingKey(event.getEventType());
+                if(routingKey.equals("IGNORE")) continue;
                 rabbitTemplate.convertAndSend(
                         exchangeName,
-                        getRoutingKey(event.getEventType()),
+                        routingKey,
                         new EventEnvelope(
                                 event.getId(),
                                 event.getEventType(),
@@ -65,10 +67,9 @@ public class EventPublisher {
             case "SUBSCRIPTION_CHANGED" -> {
                 return  "subscription.changed";
             }
+            default -> {
+                return "IGNORE";
+            }
         }
-        // TODO: Fix this outbox taking GAME_MOVE_PERSISTED also althogh not a bit concern we can just ignore it
-        // just make sure events are not lost
-        log.error("Invalid event type: {}", eventType);
-        return "";
     }
 }

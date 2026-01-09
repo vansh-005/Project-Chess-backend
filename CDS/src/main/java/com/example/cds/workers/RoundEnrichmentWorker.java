@@ -3,17 +3,13 @@ package com.example.cds.workers;
 
 import com.example.cds.DTOs.GameDto;
 import com.example.cds.DTOs.LichessRoundBroadcastResponse;
-import com.example.cds.entities.Game;
-import com.example.cds.entities.Player;
-import com.example.cds.entities.Round;
-import com.example.cds.entities.RoundEnrichmentJob;
+import com.example.cds.DTOs.RoundStartDto;
+import com.example.cds.entities.*;
 import com.example.cds.enums.ResultOfGame;
 import com.example.cds.enums.State;
 import com.example.cds.enums.Status;
-import com.example.cds.repositories.GameRepository;
-import com.example.cds.repositories.PlayerRepository;
-import com.example.cds.repositories.RoundEnrichmentJobRepository;
-import com.example.cds.repositories.RoundRepository;
+import com.example.cds.repositories.*;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,7 +21,9 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
+import java.time.Instant;
 import java.util.List;
+import java.util.UUID;
 
 @Slf4j
 @Component
@@ -38,6 +36,8 @@ public class RoundEnrichmentWorker {
     private final RoundRepository roundRepository;
     private final PlayerRepository playerRepository;
     private final ThreadPoolTaskExecutor roundStartExecutor;
+    private final ObjectMapper objectMapper;
+    private final OutboxEventRepository outboxRepository;
 
     private int batchSize = 4;
     @Value("${lichess.base-url}")
@@ -66,6 +66,7 @@ public class RoundEnrichmentWorker {
                 throw new IllegalStateException("Empty broadcast response");
             }
 
+            // Why this step? round already marked live:
             Round round = roundRepository
                     .findByLichessId(job.getRoundId())
                     .orElseThrow(() ->
@@ -77,10 +78,29 @@ public class RoundEnrichmentWorker {
                 persistGameIfAbsent(round, gameDto);
             }
 
-            // mark job as completed
+            // create outbox event: ROUND_STARTED
+            RoundStartDto e = new RoundStartDto(
+                job.getRoundId(),
+                   response.getTour().getId()
+                    );
+
+            OutboxEvent out = new OutboxEvent();
+            out.setId(UUID.randomUUID().toString());
+            out.setEventType("ROUND_STARTED");
+            out.setPayload(objectMapper.writeValueAsString(e));
+            out.setPending(true);
+            out.setStatus("PENDING");
+            out.setAttempts(0);
+            out.setCreatedAt(Instant.now());
+            out.setAvailableAt(Instant.now());
+
+            outboxRepository.save(out);
+
 
             job.setStatus(Status.COMPLETED);
             jobRepository.save(job);
+
+            // TODO: Verify everything working accordingly
 
             log.info("Round enrichment completed for round {}", job.getRoundId());
 

@@ -45,5 +45,12 @@ public class JwtUtil {
     private Jws<Claims> parse(String token) {
         return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token);
     }
+
+    // TODO: Complete token validation
+    public boolean validateToken(String token) {
+        // implement using your JWT library (jjwt, nimbus, etc)
+        // return true if valid & not expired
+        return true;
+    }
 }
 

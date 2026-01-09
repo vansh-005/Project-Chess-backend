@@ -29,7 +29,7 @@ public class TournamentController {
     }
 
     @GetMapping("/{tournamentId}")
-    public TournamentResponse get(@PathVariable Long tournamentId) {
+    public TournamentResponse get(@PathVariable String tournamentId) {
         return tournamentService.getTournament(tournamentId);
     }
 

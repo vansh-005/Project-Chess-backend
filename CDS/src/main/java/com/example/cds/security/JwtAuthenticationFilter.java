@@ -67,7 +67,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             log.warn("JWT authentication failed: {}", e.getMessage());
             SecurityContextHolder.clearContext();
         }
-
         chain.doFilter(req, res);
     }
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return path.startsWith("/internal")
+                || path.startsWith("/actuator")
+                || path.startsWith("/auth");
+    }
+
 }
+

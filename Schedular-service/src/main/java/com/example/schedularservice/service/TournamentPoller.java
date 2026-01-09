@@ -8,13 +8,13 @@
     import jakarta.annotation.PreDestroy;
     import lombok.RequiredArgsConstructor;
 //    import lombok.Value;
+    import lombok.extern.slf4j.Slf4j;
     import org.springframework.beans.factory.annotation.Value;
     import org.springframework.context.ApplicationContext;
-    import org.springframework.http.HttpEntity;
-    import org.springframework.http.HttpMethod;
-    import org.springframework.http.ResponseEntity;
+    import org.springframework.http.*;
     import org.springframework.scheduling.TaskScheduler;
     import org.springframework.stereotype.Service;
+    import org.springframework.web.client.HttpClientErrorException;
     import org.springframework.web.client.RestTemplate;
     import org.springframework.web.util.UriComponentsBuilder;
 
@@ -25,6 +25,7 @@
     import java.util.List;
 
     @Service
+    @Slf4j
     @RequiredArgsConstructor
     public class TournamentPoller {
 
@@ -34,7 +35,8 @@
         private final ObjectMapper objectMapper;
         @Value("${cds.base-url}")
         private String cdsBaseUrl;
-
+        @Value("${internal.token}")
+        private String internalToken;
         private volatile boolean running; // why volatile?
 
         @PostConstruct
@@ -76,6 +78,7 @@
                     .queryParam("html", false)
                     .build()
                     .toUri();
+
 
             ResponseEntity<String> response =
                     lichessRestTemplate.exchange(
@@ -119,13 +122,23 @@
 
         private void sendToCds(List<CreateTournamentReq> tournaments) {
             System.out.println("Sending " + tournaments.size() + " tournaments");
-            HttpEntity<List<CreateTournamentReq>> entity =
-                    new HttpEntity<>(tournaments);
 
-            cdsRestTemplate.postForEntity(
-                    cdsBaseUrl + "/internal/tournaments",
-                    entity,
-                    Void.class
-            );
+            HttpHeaders headers = new HttpHeaders();
+                headers.set("X-Internal-Token", internalToken);
+            headers.setContentType(MediaType.APPLICATION_JSON);
+
+            HttpEntity<List<CreateTournamentReq>> entity =
+                    new HttpEntity<>(tournaments, headers);
+
+            try {
+                cdsRestTemplate.postForEntity(
+                        cdsBaseUrl + "/internal/tournaments",
+                        entity,
+                        Void.class
+                );
+            }
+            catch (HttpClientErrorException e) {
+                log.error("CDS call failed: {}", e.getStatusCode());
+            }
         }
     }

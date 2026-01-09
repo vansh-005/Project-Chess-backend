@@ -11,7 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/users/{userId}/subscriptions")
+@RequestMapping("/api/users/{username}/subscriptions")
 @RequiredArgsConstructor
 public class SubscriptionController {
 
@@ -19,26 +19,26 @@ public class SubscriptionController {
 
     @PostMapping
     public SubscriptionResponse create(
-            @PathVariable Long userId,
+            @PathVariable String username,
             @RequestBody CreateSubscriptionReq req
     ) {
-        return subscriptionService.createSubscription(userId, req);
+        return subscriptionService.createSubscription(username, req);
     }
 
     @GetMapping
     public Page<SubscriptionResponse> list(
-            @PathVariable Long userId,
+            @PathVariable String username,
             Pageable pageable
     ) {
-        return subscriptionService.getUserSubscriptions(userId, pageable);
+        return subscriptionService.getUserSubscriptions(username, pageable);
     }
 
     @DeleteMapping("/{subscriptionId}")
     public ResponseEntity<String> delete(
-            @PathVariable Long userId,
+            @PathVariable String username,
             @PathVariable Long subscriptionId
     ) {
-        subscriptionService.deleteSubscription(userId, subscriptionId);
+        subscriptionService.deleteSubscription(username, subscriptionId);
         return ResponseEntity.ok("Deleted");
     }
 }

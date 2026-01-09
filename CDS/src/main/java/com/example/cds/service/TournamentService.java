@@ -20,6 +20,9 @@ import java.util.Objects;
 @Transactional
 public class TournamentService {
 
+    // TODO: Replace tournament id with lichess id
+
+
     private final TournamentRepository tournamentRepository;
     private final RoundRepository roundRepository;
 
@@ -32,8 +35,8 @@ public class TournamentService {
                 .map(this::toTournamentResponse);
     }
 
-    public TournamentResponse getTournament(Long id) {
-        Tournament t = tournamentRepository.findById(id)
+    public TournamentResponse getTournament(String id) {
+        Tournament t = tournamentRepository.findByLichessId(id)
                 .orElseThrow(() -> new RuntimeException("Tournament not found"));
         return toTournamentResponse(t);
     }

@@ -19,6 +19,7 @@ public class Game {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // "https://lichess.org/" + lichessGameId
     private String lichessGameUrl;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
