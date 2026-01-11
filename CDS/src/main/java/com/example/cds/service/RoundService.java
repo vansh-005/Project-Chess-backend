@@ -48,13 +48,15 @@ public class RoundService {
     }
 
     public void handleRoundStarted(String eventId, RoundStartedEvent event){
-        boolean firstTime = processedEventsRepository.existsById(eventId);
-        if(!firstTime){
-            log.info("RoundStartEvent already processed eventId = {}" , eventId);
+
+
+        try{
+            processedEventsRepository.save(new ProcessedEvents(eventId));
+        }
+        catch (DataIntegrityViolationException e){
+            log.info("Round start event already processed");
             return;
         }
-
-        processedEventsRepository.save(new ProcessedEvents(eventId));
 
         int updated = roundRepository.markLiveIfNotLive(event.roundId());
 

@@ -13,13 +13,12 @@ import java.util.List;
 
 public interface RoundEnrichmentJobRepository extends JpaRepository<RoundEnrichmentJob, Long> {
 
-
     @Transactional
     @Query(
             value = """
             SELECT *
             FROM round_enrichment_job
-            WHERE status = :status
+            WHERE status = :status AND next_run_at <= now()
             ORDER BY created_at
             FOR UPDATE SKIP LOCKED
             """,

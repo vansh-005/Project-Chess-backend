@@ -29,7 +29,15 @@ public class LichessRoundBroadcastResponse {
     public static class TourDto {
         private String id;
         private String name;
+        private String slug;
+        private InfoDto info;
+        private Long createdAt;       // epoch millis
         private String url;
+        private Integer tier;
+        private List<Long> dates;     // epoch millis (start dates)
+        private String image;
+        private String description;
+
     }
 
     @Data
@@ -37,4 +45,18 @@ public class LichessRoundBroadcastResponse {
     public static class StudyDto {
         private Boolean writeable;
     }
+
+    @Data
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static class InfoDto {
+        private String format;
+        private String tc;         // "90+30" etc. -> timeControl
+        private String fideTc;
+        private String location;
+        private String timeZone;
+        private String players;
+        private String website;
+        private String standings;
+    }
+
 }

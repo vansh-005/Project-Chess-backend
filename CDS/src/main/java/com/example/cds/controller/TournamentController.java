@@ -34,7 +34,7 @@ public class TournamentController {
     }
 
     @GetMapping("/{tournamentId}/rounds")
-    public List<RoundResponse> getRounds(@PathVariable Long tournamentId) {
+    public List<RoundResponse> getRounds(@PathVariable String tournamentId) {
         return tournamentService.getTournamentRounds(tournamentId);
     }
 

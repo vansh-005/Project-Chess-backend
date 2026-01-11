@@ -12,7 +12,6 @@ import java.time.Instant;
 
 @Component
 @Slf4j
-// TODO: fjf
 @RequiredArgsConstructor
 public class RabbitRoundDomainPublisher implements RoundDomainPublisher {
 

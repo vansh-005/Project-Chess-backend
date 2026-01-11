@@ -32,10 +32,7 @@ public class OutboxEvent {
 
     private boolean pending;
 
-
-
     // For game move event:
-
 
     private String status ;
     private Integer attempts = 0;

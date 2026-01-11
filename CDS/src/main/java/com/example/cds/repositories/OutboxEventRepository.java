@@ -23,6 +23,21 @@ SET e.pending = false
 WHERE e.id IN :ids
 """)
     void markAsCompleted(@Param("ids") List<String> ids);
-    List<OutboxEvent> findByStatusAndAvailableAtBefore(String status, Instant before, Pageable p);
-    List<OutboxEvent> findByStatus(String status, Pageable p);
+
+    List<OutboxEvent> findByStatusAndAvailableAtLessThanEqual(String status, Instant now ,Pageable p);
+
+    @Query(
+            value = """
+    SELECT *
+    FROM outbox_event
+    WHERE status = 'PENDING'
+      AND available_at <= now()
+    ORDER BY created_at
+    FOR UPDATE SKIP LOCKED
+    LIMIT :limit
+  """,
+            nativeQuery = true
+    )
+    List<OutboxEvent> claimNextBatch(@Param("limit") int limit);
+
 }

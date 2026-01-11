@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.annotation.processing.Generated;
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -26,19 +27,24 @@ public class RoundEnrichmentJob {
 
     private int attempts;
 
+    private Instant nextRunAt;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
 
+
     public RoundEnrichmentJob(String roundId){
         this.roundId = roundId;
     }
+
 
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
         status = Status.PENDING;
+        nextRunAt = Instant.now();
         attempts = 0;
     }
 

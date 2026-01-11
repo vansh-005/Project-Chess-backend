@@ -10,6 +10,9 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "Game", indexes = {
+        @Index(name = "idx_game_lichessgameurl", columnList = "lichessGameUrl")
+})
 @Getter
 @Setter
 @NoArgsConstructor
@@ -74,6 +77,5 @@ public class Game {
         this.updateAt = LocalDateTime.now();
     }
 
-//    public GameReport getGameReport() {
-//    }
+
 }

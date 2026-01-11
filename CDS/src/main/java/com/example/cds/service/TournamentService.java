@@ -41,8 +41,10 @@ public class TournamentService {
         return toTournamentResponse(t);
     }
 
-    public List<RoundResponse> getTournamentRounds(Long tournamentId) {
-        return roundRepository.findByTournamentId(tournamentId)
+    public List<RoundResponse> getTournamentRounds(String tournamentId) {
+        Tournament t = tournamentRepository.findByLichessId(tournamentId)
+                .orElseThrow(() -> new RuntimeException("Tournament not found"));
+        return roundRepository.findByTournamentId(t.getId())
                 .stream()
                 .map(this::toRoundResponse)
                 .toList();

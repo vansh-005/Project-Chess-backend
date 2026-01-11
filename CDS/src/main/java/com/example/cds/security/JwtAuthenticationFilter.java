@@ -75,8 +75,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         return path.startsWith("/internal")
                 || path.startsWith("/actuator")
-                || path.startsWith("/auth");
+                || path.startsWith("/auth")
+                || path.startsWith("/ws");
     }
-
 }
 

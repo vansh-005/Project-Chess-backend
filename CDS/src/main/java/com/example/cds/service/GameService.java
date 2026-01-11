@@ -54,17 +54,16 @@ public class GameService {
             return;
         }
 
-
         // 2) insert move
-            Move move = new Move();
-            move.setGameId(event.getGameId());
-            move.setMoveNumber(event.getMoveNumber());
-            move.setUci(event.getUci());
-            move.setSan(event.getSan());
-            move.setFenAfter(event.getFenAfter());
-            // set color if you derive it (moveNumber%2)
-            move.setCreatedAt(Instant.now());
-            Move savedMove = moveRepository.save(move);
+        Move move = new Move();
+        move.setGameId(event.getGameId());
+        move.setMoveNumber(event.getMoveNumber());
+        move.setUci(event.getUci());
+        move.setSan(event.getSan());
+        move.setFenAfter(event.getFenAfter());
+        // set color if you derive it (moveNumber%2)
+        move.setCreatedAt(Instant.now());
+        Move savedMove = moveRepository.save(move);
 
         // 3) insert move_analysis
         MoveAnalysis ma = new MoveAnalysis();
