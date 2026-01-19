@@ -23,6 +23,7 @@ public class Game {
     private Long id;
 
     // "https://lichess.org/" + lichessGameId
+    @Column(unique = true)
     private String lichessGameUrl;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
